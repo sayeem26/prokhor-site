@@ -64,9 +64,10 @@ section{padding:8px 0 56px}
 h2{font-weight:400;font-size:28px;margin:32px 0 20px}
 /* tester controls */
 .ctl{position:sticky;top:115px;z-index:10;background:var(--bg);display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.field{flex:1;min-width:260px;display:flex;align-items:center;gap:10px;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px}
+.field{flex:1;min-width:260px;display:flex;align-items:flex-start;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px}
 .field:focus-within{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.field input{flex:1;border:0;background:transparent;color:var(--fg);font:16px 'Prokhor',system-ui;outline:none}
+.field input,.field textarea{flex:1;border:0;background:transparent;color:var(--fg);font:16px/1.5 'Prokhor',system-ui;outline:none}
+.field textarea{resize:vertical;min-height:24px;max-height:240px;padding:12px 0;overflow:auto;width:100%}
 select{height:48px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);color:var(--fg);font:14px 'Prokhor',system-ui}
 .size{display:flex;align-items:center;gap:12px;min-width:250px}
 .size output{min-width:44px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -80,8 +81,7 @@ input[type=range]{flex:1;accent-color:var(--acc)}
 .row .lab .sel{border:0;background:transparent;color:var(--acc);font-weight:500;border-radius:16px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
 .row .lab .sel:hover{background:var(--hover)}
 .row .lab .sel.on{background:var(--tonal);color:var(--tonalfg)}
-.txt{font-family:'Prokhor';line-height:1.35;outline:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:48px;color:var(--fg)}
-.wrapmode .txt{white-space:normal;overflow:visible}
+.txt{font-family:'Prokhor';line-height:1.45;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;font-size:48px;color:var(--fg)}
 .row:hover .txt{color:var(--fg)}
 .hidden{display:none!important}
 /* glyphs */
@@ -159,7 +159,7 @@ body.open .drawer{transform:none}
 <main class="wrap">
 <section id="tester">
   <div class="ctl">
-    <label class="field"><input id="t" placeholder="প্রিভিউ দেখতে এখানে লিখুন" aria-label="প্রিভিউ লেখা"></label>
+    <label class="field"><textarea id="t" rows="1" placeholder="প্রিভিউ দেখতে এখানে লিখুন বা পুরো অনুচ্ছেদ পেস্ট করুন" aria-label="প্রিভিউ লেখা"></textarea></label>
     <select id="preset" aria-label="নমুনা লেখা">
       <option value="s">বাক্য</option><option value="p">অনুচ্ছেদ</option><option value="h">শিরোনাম</option><option value="a">বর্ণমালা</option><option value="n">সংখ্যা ও যতিচিহ্ন</option><option value="l">Latin</option>
     </select>
@@ -243,16 +243,17 @@ const PRE={s:'রিউমর স্ক্যানার প্রতিটি 
 // rows
 const rows=$('#rows');
 STY.forEach((s,i)=>{const r=document.createElement('div');r.className='row';r.dataset.it=s.it?'1':'0';r.dataset.key=(s.name+' '+s.w+(s.it?' italic':'')).toLowerCase();
- r.innerHTML=`<div class="lab"><span>${s.name} ${s.w}${s.it?' Italic':''}</span><button class="sel" data-i="${i}">${s.it?'ইটালিক':''}${s.it?' ':''}বাছাই</button></div><div class="txt" contenteditable="true" spellcheck="false" style="font-weight:${s.w};font-style:${s.it?'italic':'normal'}"></div>`;rows.appendChild(r)});
+ r.innerHTML=`<div class="lab"><span>${s.name} ${s.w}${s.it?' Italic':''}</span><button class="sel" data-i="${i}">${s.it?'ইটালিক':''}${s.it?' ':''}বাছাই</button></div><div class="txt" contenteditable="plaintext-only" spellcheck="false" style="font-weight:${s.w};font-style:${s.it?'italic':'normal'}"></div>`;rows.appendChild(r)});
 const tx=()=>A('.txt');
 function setText(v,src){tx().forEach(e=>{if(e!==src)e.textContent=v});if(src!==$('#t'))$('#t').value=v===PRE[$('#preset').value]?'':v;store.set('prokhor-tt',v)}
-function setPreset(k){const v=PRE[k];document.body.classList.toggle('wrapmode',k==='p'||k==='a');tx().forEach(e=>e.textContent=v);$('#t').value=''}
-$('#t').addEventListener('input',e=>{const v=e.target.value||PRE[$('#preset').value];setText(v,e.target)});
+function setPreset(k){const v=PRE[k];document.body.classList.toggle('wrapmode',k==='p'||k==='a');tx().forEach(e=>e.textContent=v);$('#t').value='';grow()}
+function grow(){const t=$('#t');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,240)+'px'}
+$('#t').addEventListener('input',e=>{grow();const v=e.target.value||PRE[$('#preset').value];setText(v,e.target)});
 $('#preset').addEventListener('change',e=>setPreset(e.target.value));
-rows.addEventListener('input',e=>{if(e.target.classList.contains('txt'))setText(e.target.textContent,e.target)});
+rows.addEventListener('input',e=>{if(e.target.classList.contains('txt'))setText(e.target.innerText,e.target)});
 const sz=$('#sz');function setSize(v){tx().forEach(e=>e.style.fontSize=v+'px');$('#szo').textContent=v+'px';store.set('prokhor-sz',v)}
 sz.addEventListener('input',e=>setSize(e.target.value));
-setPreset('s');const saved=store.get('prokhor-tt');if(saved){setText(saved);$('#t').value=saved===PRE.s?'':saved}
+setPreset('s');const saved=store.get('prokhor-tt');if(saved){setText(saved);$('#t').value=saved===PRE.s?'':saved};grow()
 const ssz=store.get('prokhor-sz');if(ssz){sz.value=ssz;setSize(ssz)}else setSize(48);
 // filter
 let ff='all';function filt(){const q=$('#q').value.trim().toLowerCase();A('.row').forEach(r=>{const okf=ff==='all'||(ff==='it')===(r.dataset.it==='1');const okq=!q||q.split(/\s+/).every(w=>r.dataset.key.includes(w));r.classList.toggle('hidden',!(okf&&okq))})}
