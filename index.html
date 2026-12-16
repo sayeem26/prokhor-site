@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>প্রখর (Prokhor) — Rumor Scanner Fonts</title>
+<style>
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-LightItalic.woff2') format('woff2');font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-MediumItalic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-SemiBoldItalic.woff2') format('woff2');font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-ExtraBold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-ExtraBoldItalic.woff2') format('woff2');font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Prokhor';src:url('fonts/Prokhor-BlackItalic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}
+:root{--bg:#fff;--fg:#1f1f1f;--mut:#444746;--mut2:#747775;--line:#e3e3e3;--soft:#f0f4f9;--acc:#0b57d0;--accfg:#fff;--tonal:#d3e3fd;--tonalfg:#041e49;--chip:#e8eaed;--hover:#f2f2f2;--shadow:0 1px 3px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.06)}
+html.dark{--bg:#131314;--fg:#e3e3e3;--mut:#c4c7c5;--mut2:#8e918f;--line:#3c4043;--soft:#1e1f20;--acc:#a8c7fa;--accfg:#062e6f;--tonal:#004a77;--tonalfg:#c2e7ff;--chip:#2d2f31;--hover:#232425;--shadow:0 1px 3px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Prokhor',sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.bn{font-family:'Prokhor',system-ui,sans-serif}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+/* top app bar */
+.bar{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-size:20px;white-space:nowrap}
+.logo .mk{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#c62828,#ef6c00);color:#fff;display:grid;place-items:center;font:700 19px 'Prokhor'}
+.logo b{font-weight:500}
+.search{flex:1;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:24px;background:var(--soft)}
+.search input{flex:1;border:0;background:transparent;color:var(--fg);font:inherit;font-size:16px;outline:none}
+.icon{width:40px;height:40px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--mut)}
+.icon:hover{background:var(--hover)}
+svg{width:22px;height:22px;fill:currentColor}
+/* family header */
+.wrap{max-width:1440px;margin:0 auto;padding:0 48px}
+.fam{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px 0 20px;flex-wrap:wrap}
+.crumb{color:var(--mut);font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.crumb a{color:var(--mut);text-decoration:none}
+h1{margin:0;font-weight:400;font-size:44px;line-height:1.15;letter-spacing:0}
+h1 .bn{font-weight:500}
+.by{margin-top:8px;color:var(--mut);font-size:15px}
+.by a{color:var(--acc);text-decoration:none}
+.acts{display:flex;gap:10px}
+.btn{height:40px;padding:0 24px;border-radius:20px;border:0;font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn svg{width:18px;height:18px}
+.btn.fill{background:var(--acc);color:var(--accfg)}
+.btn.tonal{background:var(--tonal);color:var(--tonalfg)}
+.btn.out{background:transparent;border:1px solid var(--line);color:var(--acc)}
+.btn:hover{filter:brightness(.96);box-shadow:var(--shadow)}
+/* tabs */
+.tabs{position:sticky;top:64px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px}
+.tab{position:relative;padding:16px 18px;font-weight:500;color:var(--mut);text-decoration:none;font-size:14px}
+.tab.on{color:var(--acc)}
+.tab.on::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+.tab:hover{background:var(--hover)}
+section{padding:8px 0 56px}
+h2{font-weight:400;font-size:28px;margin:32px 0 20px}
+/* tester controls */
+.ctl{position:sticky;top:115px;z-index:10;background:var(--bg);display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.field{flex:1;min-width:260px;display:flex;align-items:center;gap:10px;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px}
+.field:focus-within{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.field input{flex:1;border:0;background:transparent;color:var(--fg);font:16px 'Prokhor',system-ui;outline:none}
+select{height:48px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);color:var(--fg);font:14px 'Prokhor',system-ui}
+.size{display:flex;align-items:center;gap:12px;min-width:250px}
+.size output{min-width:44px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;accent-color:var(--acc)}
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;height:40px}
+.seg button{border:0;background:transparent;padding:0 14px;color:var(--mut)}
+.seg button.on{background:var(--tonal);color:var(--tonalfg)}
+/* style rows */
+.row{border-bottom:1px solid var(--line);padding:18px 0 22px}
+.row .lab{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin-bottom:8px}
+.row .lab .sel{border:0;background:transparent;color:var(--acc);font-weight:500;border-radius:16px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
+.row .lab .sel:hover{background:var(--hover)}
+.row .lab .sel.on{background:var(--tonal);color:var(--tonalfg)}
+.txt{font-family:'Prokhor';line-height:1.35;outline:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:48px;color:var(--fg)}
+.wrapmode .txt{white-space:normal;overflow:visible}
+.row:hover .txt{color:var(--fg)}
+.hidden{display:none!important}
+/* glyphs */
+.gly{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:32px;align-items:start}
+.big{position:sticky;top:130px;border:1px solid var(--line);border-radius:12px;padding:20px;min-height:420px;display:flex;flex-direction:column}
+.big .g{flex:1;display:grid;place-items:center;font-family:'Prokhor';font-size:200px;line-height:1.1;min-height:300px;background:linear-gradient(var(--line),var(--line)) 0 62%/100% 1px no-repeat}
+.big .meta{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;gap:10px}
+.big .meta b{color:var(--fg);font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;font:14px 'Prokhor',system-ui;color:var(--mut)}
+.chip.on{background:var(--tonal);color:var(--tonalfg);border-color:transparent}
+.cat{margin:0 0 8px;color:var(--mut);font:500 14px 'Prokhor',system-ui}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:28px}
+.cell{aspect-ratio:1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;place-items:center;font-family:'Prokhor';font-size:30px;cursor:pointer;background:transparent}
+.cell:hover,.cell.on{background:var(--soft)}
+.cell.on{box-shadow:inset 0 0 0 2px var(--acc)}
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+.about p,.about li{font-family:'Prokhor',system-ui;font-size:16px;line-height:1.75;color:var(--fg)}
+.about ul{padding-left:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 6px;font-weight:500;font-size:16px}
+.card .sm{color:var(--mut);font-size:13px;line-height:1.6}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px 'Prokhor';float:left;margin-right:12px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:500}
+.hist li{font-size:14px;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:13px}
+/* embed drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-4px 0 24px rgba(0,0,0,.15)}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-weight:400;font-size:22px}
+.db{overflow:auto;padding:20px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-bottom:18px}
+.picks label{display:flex;gap:8px;align-items:center;font-size:14px}
+.picks input{accent-color:var(--acc);width:18px;height:18px}
+.code{position:relative;background:var(--soft);border-radius:8px;padding:14px 16px;margin:8px 0 18px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto;color:var(--fg)}
+.copy{position:absolute;top:6px;right:6px}
+.dlab{font-weight:500;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#323232;color:#fff;padding:12px 20px;border-radius:6px;z-index:60;transition:transform .2s}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:900px){.wrap{padding:0 16px}.gly,.about{grid-template-columns:1fr}.big{position:static}.search{display:none}h1{font-size:34px}.ctl{top:115px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#top"><span class="mk">প্র</span><span><b>Rumor Scanner</b> Fonts</span></a>
+  <label class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q" placeholder="স্টাইল খুঁজুন: Bold, Italic, 600…" aria-label="স্টাইল খুঁজুন"></label>
+  <button class="icon" id="theme" title="থিম বদলান" aria-label="থিম বদলান"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg></button>
+</header>
+
+<div class="wrap" id="top">
+  <div class="fam">
+    <div>
+      <div class="crumb"><a href="#top">ফন্ট</a><span>›</span><span>প্রখর</span></div>
+      <h1><span class="bn">প্রখর</span> Prokhor</h1>
+      <div class="by">ডিজাইন: <a href="#about">Rumor Scanner</a> · ভিত্তি: Noto Serif Bengali</div>
+    </div>
+    <div class="acts">
+      <button class="btn tonal" id="embedBtn"><svg viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>এমবেড কোড নিন</button>
+      <span class="btn out" style="cursor:default">এই প্যাকেজেই সব ফাইল আছে</span>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs"><div class="wrap">
+  <a class="tab on" href="#tester" data-s="tester">টাইপ টেস্টার</a>
+  <a class="tab" href="#glyphs" data-s="glyphs">গ্লিফ</a>
+  <a class="tab" href="#about" data-s="about">পরিচিতি ও লাইসেন্স</a>
+</div></nav>
+
+<main class="wrap">
+<section id="tester">
+  <div class="ctl">
+    <label class="field"><input id="t" placeholder="প্রিভিউ দেখতে এখানে লিখুন" aria-label="প্রিভিউ লেখা"></label>
+    <select id="preset" aria-label="নমুনা লেখা">
+      <option value="s">বাক্য</option><option value="p">অনুচ্ছেদ</option><option value="h">শিরোনাম</option><option value="a">বর্ণমালা</option><option value="n">সংখ্যা ও যতিচিহ্ন</option><option value="l">Latin</option>
+    </select>
+    <div class="size"><svg viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg><input type="range" id="sz" min="8" max="300" value="48" aria-label="ফন্ট সাইজ"><output id="szo">48px</output></div>
+    <div class="seg" role="group" aria-label="স্টাইল"><button class="on" data-f="all">সব</button><button data-f="up">সোজা</button><button data-f="it">ইটালিক</button></div>
+  </div>
+  <div id="rows"></div>
+</section>
+
+<section id="glyphs">
+  <h2>গ্লিফ</h2>
+  <div class="gly">
+    <div class="big"><div class="g" id="bg">ক</div><div class="meta"><span><b id="bn">Bengali Letter Ka</b><br><span id="bu">U+0995</span></span><select id="gw" aria-label="গ্লিফের ওজন"></select></div></div>
+    <div><div class="chips" id="chips"></div><div id="cats"></div></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>পরিচিতি ও লাইসেন্স</h2>
+  <div class="about">
+    <div>
+      <h3 class="cat" style="font-size:18px;color:var(--fg)">পরিচিতি</h3>
+      <p>প্রখর রিউমর স্ক্যানারের জন্য তৈরি একটি বাংলা টাইপফেস: সংবাদ, ফ্যাক্টচেক আর লম্বা প্রতিবেদন পর্দায় স্বচ্ছন্দে পড়ার জন্য। ভিত্তি Noto Serif Bengali, তবে প্রায় প্রতিটি অংশ নতুন করে মাপা: পর্দার ছোট সাইজের জন্য ওজন, খোলা স্পেসিং, বড় ফোঁটা ও চিহ্ন, আর শব্দের শুরু ও শেষে মাত্রার কোমল তির্যক প্রান্ত।</p>
+      <ul>
+        <li>সাতটি ওজন (Light 300 থেকে Black 900), প্রতিটির ইটালিক: মোট ১৪টি স্টাইল।</li>
+        <li>শব্দের শুরু ও শেষে মাত্রার আলাদা প্রান্ত, OpenType <code>rclt</code> দিয়ে আপনা থেকে বসে; শব্দের ভেতরের জোড় অপরিবর্তিত।</li>
+        <li>উ-কার, ঊ-কার দাঁড়ির সঙ্গে একটানা জোড়া; ই-কারের হুক মাত্রা থেকে আলাদা, কোমল প্রান্ত।</li>
+        <li>বাংলা, অসমিয়া অক্ষর (ৰ ৱ), বাংলা সংখ্যা ও মুদ্রাচিহ্ন, বেসিক ল্যাটিন। মোট ২৩৫১টি গ্লিফ।</li>
+        <li>ইটালিক ৯° হেলানো; কার, রেফ, চন্দ্রবিন্দুর অবস্থান হেলানোর সঙ্গে মেলানো।</li>
+      </ul>
+      <details><summary>সংস্করণের ইতিহাস</summary><ul class="hist">
+        <li><b>৩.০০০</b>: ১৪টি স্টাইল (ইটালিকসহ), নাম ও মেটাডেটা চূড়ান্ত, সব ফাইল OTS যাচাই করা।</li>
+        <li><b>২.৭</b>: ই-কারের প্রান্ত ও ফাঁক, ঊ-কারের লেজ, এ-কার পরিবারের ফোঁটার খাঁজ।</li>
+        <li><b>২.৬</b>: খাড়া দাগের তির্যক মাথা ও সূক্ষ্ম গোলাই, কারের বাঁক মসৃণ।</li>
+        <li><b>২.৫</b>: কমার গড়নে নতুন উদ্ধৃতিচিহ্ন।</li>
+        <li><b>২.৩–২.৪</b>: শব্দের শুরু ও শেষের মাত্রার প্রান্ত।</li>
+        <li><b>২.১–২.২</b>: সব প্ল্যাটফর্মে একই অবস্থান (সাইডবেয়ারিং), উ-কারের জোড়।</li>
+        <li><b>১.x</b>: ওজন, স্পেসিং, ফোঁটা, আ-কারের মাত্রা।</li>
+      </ul></details>
+    </div>
+    <div>
+      <h3 class="cat" style="font-size:18px;color:var(--fg)">ডিজাইনার</h3>
+      <div class="card"><span class="av" style="background:#c62828">র</span><h3>Rumor Scanner</h3><div class="sm">প্রখর-এর নকশা, পরিমার্জন ও রক্ষণাবেক্ষণ।</div></div>
+      <div class="card"><span class="av" style="background:#5f6368">N</span><h3>Universal Thirst · Noto Project</h3><div class="sm">মূল Noto Serif Bengali, যার ওপর প্রখর গড়া।</div></div>
+      <h3 class="cat" style="font-size:18px;color:var(--fg);margin-top:24px">লাইসেন্স</h3>
+      <div class="card"><h3>SIL Open Font License 1.1</h3><div class="sm bn" style="font-size:14px">বাণিজ্যিক কাজসহ যেকোনো কাজে ব্যবহার, ওয়েবসাইটে এমবেড ও পরিবর্তন করা যাবে। ফন্ট ফাইল আলাদা করে বিক্রি করা যাবে না, আর ফন্টের সঙ্গে লাইসেন্সটি রাখতে হবে। <a href="OFL.txt">পূর্ণ লাইসেন্স</a></div></div>
+    </div>
+  </div>
+</section>
+<footer>প্রখর (Prokhor) সংস্করণ ৩.০০১ · © ২০২৬ Rumor Scanner · Noto Serif Bengali-এর ওপর ভিত্তি করে, SIL OFL 1.1</footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" aria-label="এমবেড কোড">
+  <div class="dh"><h3>প্রখর এমবেড করুন</h3><button class="icon" id="close" aria-label="বন্ধ"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+  <div class="db">
+    <div class="dlab">স্টাইল বাছাই করুন</div>
+    <div class="picks" id="picks"></div>
+    <div class="dlab">১. ফন্ট ফাইলগুলো সাইটের <code>/fonts/</code> ফোল্ডারে রাখুন, তারপর <code>&lt;head&gt;</code>-এ:</div>
+    <div class="code" id="c1"></div>
+    <div class="dlab">২. CSS-এ <code>@font-face</code>:</div>
+    <div class="code" id="c2"></div>
+    <div class="dlab">৩. ব্যবহার:</div>
+    <div class="code" id="c3"></div>
+    <div class="sm" style="color:var(--mut)">ফাইলগুলো এই প্যাকেজের <code>woff2/</code>, <code>woff/</code> ও <code>ttf/</code> ফোল্ডারে।</div>
+  </div>
+</aside>
+<div class="toast" id="toast">কপি হয়েছে</div>
+
+<script>
+const STY=[{"name": "Light", "w": 300, "it": false, "file": "Prokhor-Light"}, {"name": "Light", "w": 300, "it": true, "file": "Prokhor-LightItalic"}, {"name": "Regular", "w": 400, "it": false, "file": "Prokhor-Regular"}, {"name": "Regular", "w": 400, "it": true, "file": "Prokhor-Italic"}, {"name": "Medium", "w": 500, "it": false, "file": "Prokhor-Medium"}, {"name": "Medium", "w": 500, "it": true, "file": "Prokhor-MediumItalic"}, {"name": "SemiBold", "w": 600, "it": false, "file": "Prokhor-SemiBold"}, {"name": "SemiBold", "w": 600, "it": true, "file": "Prokhor-SemiBoldItalic"}, {"name": "Bold", "w": 700, "it": false, "file": "Prokhor-Bold"}, {"name": "Bold", "w": 700, "it": true, "file": "Prokhor-BoldItalic"}, {"name": "ExtraBold", "w": 800, "it": false, "file": "Prokhor-ExtraBold"}, {"name": "ExtraBold", "w": 800, "it": true, "file": "Prokhor-ExtraBoldItalic"}, {"name": "Black", "w": 900, "it": false, "file": "Prokhor-Black"}, {"name": "Black", "w": 900, "it": true, "file": "Prokhor-BlackItalic"}], G={"স্বরবর্ণ": [["অ", "Bengali Letter A", "U+0985"], ["আ", "Bengali Letter Aa", "U+0986"], ["ই", "Bengali Letter I", "U+0987"], ["ঈ", "Bengali Letter Ii", "U+0988"], ["উ", "Bengali Letter U", "U+0989"], ["ঊ", "Bengali Letter Uu", "U+098A"], ["ঋ", "Bengali Letter Vocalic R", "U+098B"], ["ঌ", "Bengali Letter Vocalic L", "U+098C"], ["এ", "Bengali Letter E", "U+098F"], ["ঐ", "Bengali Letter Ai", "U+0990"], ["ও", "Bengali Letter O", "U+0993"], ["ঔ", "Bengali Letter Au", "U+0994"]], "ব্যঞ্জনবর্ণ": [["ক", "Bengali Letter Ka", "U+0995"], ["খ", "Bengali Letter Kha", "U+0996"], ["গ", "Bengali Letter Ga", "U+0997"], ["ঘ", "Bengali Letter Gha", "U+0998"], ["ঙ", "Bengali Letter Nga", "U+0999"], ["চ", "Bengali Letter Ca", "U+099A"], ["ছ", "Bengali Letter Cha", "U+099B"], ["জ", "Bengali Letter Ja", "U+099C"], ["ঝ", "Bengali Letter Jha", "U+099D"], ["ঞ", "Bengali Letter Nya", "U+099E"], ["ট", "Bengali Letter Tta", "U+099F"], ["ঠ", "Bengali Letter Ttha", "U+09A0"], ["ড", "Bengali Letter Dda", "U+09A1"], ["ঢ", "Bengali Letter Ddha", "U+09A2"], ["ণ", "Bengali Letter Nna", "U+09A3"], ["ত", "Bengali Letter Ta", "U+09A4"], ["থ", "Bengali Letter Tha", "U+09A5"], ["দ", "Bengali Letter Da", "U+09A6"], ["ধ", "Bengali Letter Dha", "U+09A7"], ["ন", "Bengali Letter Na", "U+09A8"], ["প", "Bengali Letter Pa", "U+09AA"], ["ফ", "Bengali Letter Pha", "U+09AB"], ["ব", "Bengali Letter Ba", "U+09AC"], ["ভ", "Bengali Letter Bha", "U+09AD"], ["ম", "Bengali Letter Ma", "U+09AE"], ["য", "Bengali Letter Ya", "U+09AF"], ["র", "Bengali Letter Ra", "U+09B0"], ["ল", "Bengali Letter La", "U+09B2"], ["শ", "Bengali Letter Sha", "U+09B6"], ["ষ", "Bengali Letter Ssa", "U+09B7"], ["স", "Bengali Letter Sa", "U+09B8"], ["হ", "Bengali Letter Ha", "U+09B9"], ["ৎ", "Bengali Letter Khanda Ta", "U+09CE"], ["ড়", "Bengali Letter Rra", "U+09DC"], ["ঢ়", "Bengali Letter Rha", "U+09DD"], ["য়", "Bengali Letter Yya", "U+09DF"], ["ৰ", "Bengali Letter Ra With Middle Diagonal", "U+09F0"], ["ৱ", "Bengali Letter Ra With Lower Diagonal", "U+09F1"]], "কার ও চিহ্ন": [["ঁ", "Bengali Sign Candrabindu", "U+0981"], ["ং", "Bengali Sign Anusvara", "U+0982"], ["ঃ", "Bengali Sign Visarga", "U+0983"], ["়", "Bengali Sign Nukta", "U+09BC"], ["ঽ", "Bengali Sign Avagraha", "U+09BD"], ["া", "Bengali Vowel Sign Aa", "U+09BE"], ["ি", "Bengali Vowel Sign I", "U+09BF"], ["ী", "Bengali Vowel Sign Ii", "U+09C0"], ["ু", "Bengali Vowel Sign U", "U+09C1"], ["ূ", "Bengali Vowel Sign Uu", "U+09C2"], ["ৃ", "Bengali Vowel Sign Vocalic R", "U+09C3"], ["ৄ", "Bengali Vowel Sign Vocalic Rr", "U+09C4"], ["ে", "Bengali Vowel Sign E", "U+09C7"], ["ৈ", "Bengali Vowel Sign Ai", "U+09C8"], ["ো", "Bengali Vowel Sign O", "U+09CB"], ["ৌ", "Bengali Vowel Sign Au", "U+09CC"], ["্", "Bengali Sign Virama", "U+09CD"], ["ৗ", "Bengali Au Length Mark", "U+09D7"], ["ৢ", "Bengali Vowel Sign Vocalic L", "U+09E2"], ["ৣ", "Bengali Vowel Sign Vocalic Ll", "U+09E3"]], "সংখ্যা ও মুদ্রা": [["০", "Bengali Digit Zero", "U+09E6"], ["১", "Bengali Digit One", "U+09E7"], ["২", "Bengali Digit Two", "U+09E8"], ["৩", "Bengali Digit Three", "U+09E9"], ["৪", "Bengali Digit Four", "U+09EA"], ["৫", "Bengali Digit Five", "U+09EB"], ["৬", "Bengali Digit Six", "U+09EC"], ["৭", "Bengali Digit Seven", "U+09ED"], ["৮", "Bengali Digit Eight", "U+09EE"], ["৯", "Bengali Digit Nine", "U+09EF"], ["৲", "Bengali Rupee Mark", "U+09F2"], ["৳", "Bengali Rupee Sign", "U+09F3"], ["৴", "Bengali Currency Numerator One", "U+09F4"], ["৵", "Bengali Currency Numerator Two", "U+09F5"], ["৶", "Bengali Currency Numerator Three", "U+09F6"], ["৷", "Bengali Currency Numerator Four", "U+09F7"], ["৸", "Bengali Currency Numerator One Less Than The Denominator", "U+09F8"], ["৹", "Bengali Currency Denominator Sixteen", "U+09F9"], ["৺", "Bengali Isshar", "U+09FA"], ["৻", "Bengali Ganda Mark", "U+09FB"], ["ৼ", "Bengali Letter Vedic Anusvara", "U+09FC"], ["৽", "Bengali Abbreviation Sign", "U+09FD"], ["৾", "Bengali Sandhi Mark", "U+09FE"]], "Latin": [["A", "Latin Capital Letter A", "U+0041"], ["B", "Latin Capital Letter B", "U+0042"], ["C", "Latin Capital Letter C", "U+0043"], ["D", "Latin Capital Letter D", "U+0044"], ["E", "Latin Capital Letter E", "U+0045"], ["F", "Latin Capital Letter F", "U+0046"], ["G", "Latin Capital Letter G", "U+0047"], ["H", "Latin Capital Letter H", "U+0048"], ["I", "Latin Capital Letter I", "U+0049"], ["J", "Latin Capital Letter J", "U+004A"], ["K", "Latin Capital Letter K", "U+004B"], ["L", "Latin Capital Letter L", "U+004C"], ["M", "Latin Capital Letter M", "U+004D"], ["N", "Latin Capital Letter N", "U+004E"], ["O", "Latin Capital Letter O", "U+004F"], ["P", "Latin Capital Letter P", "U+0050"], ["Q", "Latin Capital Letter Q", "U+0051"], ["R", "Latin Capital Letter R", "U+0052"], ["S", "Latin Capital Letter S", "U+0053"], ["T", "Latin Capital Letter T", "U+0054"], ["U", "Latin Capital Letter U", "U+0055"], ["V", "Latin Capital Letter V", "U+0056"], ["W", "Latin Capital Letter W", "U+0057"], ["X", "Latin Capital Letter X", "U+0058"], ["Y", "Latin Capital Letter Y", "U+0059"], ["Z", "Latin Capital Letter Z", "U+005A"], ["a", "Latin Small Letter A", "U+0061"], ["b", "Latin Small Letter B", "U+0062"], ["c", "Latin Small Letter C", "U+0063"], ["d", "Latin Small Letter D", "U+0064"], ["e", "Latin Small Letter E", "U+0065"], ["f", "Latin Small Letter F", "U+0066"], ["g", "Latin Small Letter G", "U+0067"], ["h", "Latin Small Letter H", "U+0068"], ["i", "Latin Small Letter I", "U+0069"], ["j", "Latin Small Letter J", "U+006A"], ["k", "Latin Small Letter K", "U+006B"], ["l", "Latin Small Letter L", "U+006C"], ["m", "Latin Small Letter M", "U+006D"], ["n", "Latin Small Letter N", "U+006E"], ["o", "Latin Small Letter O", "U+006F"], ["p", "Latin Small Letter P", "U+0070"], ["q", "Latin Small Letter Q", "U+0071"], ["r", "Latin Small Letter R", "U+0072"], ["s", "Latin Small Letter S", "U+0073"], ["t", "Latin Small Letter T", "U+0074"], ["u", "Latin Small Letter U", "U+0075"], ["v", "Latin Small Letter V", "U+0076"], ["w", "Latin Small Letter W", "U+0077"], ["x", "Latin Small Letter X", "U+0078"], ["y", "Latin Small Letter Y", "U+0079"], ["z", "Latin Small Letter Z", "U+007A"], ["0", "Digit Zero", "U+0030"], ["1", "Digit One", "U+0031"], ["2", "Digit Two", "U+0032"], ["3", "Digit Three", "U+0033"], ["4", "Digit Four", "U+0034"], ["5", "Digit Five", "U+0035"], ["6", "Digit Six", "U+0036"], ["7", "Digit Seven", "U+0037"], ["8", "Digit Eight", "U+0038"], ["9", "Digit Nine", "U+0039"]], "যতিচিহ্ন": [["।", "Devanagari Danda", "U+0964"], ["॥", "Devanagari Double Danda", "U+0965"], [",", "Comma", "U+002C"], [".", "Full Stop", "U+002E"], [":", "Colon", "U+003A"], [";", "Semicolon", "U+003B"], ["!", "Exclamation Mark", "U+0021"], ["?", "Question Mark", "U+003F"], ["'", "Apostrophe", "U+0027"], ["\"", "Quotation Mark", "U+0022"], ["‘", "Left Single Quotation Mark", "U+2018"], ["’", "Right Single Quotation Mark", "U+2019"], ["“", "Left Double Quotation Mark", "U+201C"], ["”", "Right Double Quotation Mark", "U+201D"], ["(", "Left Parenthesis", "U+0028"], [")", "Right Parenthesis", "U+0029"], ["[", "Left Square Bracket", "U+005B"], ["]", "Right Square Bracket", "U+005D"], ["-", "Hyphen-Minus", "U+002D"], ["–", "En Dash", "U+2013"], ["—", "Em Dash", "U+2014"], ["…", "Horizontal Ellipsis", "U+2026"], ["/", "Solidus", "U+002F"], ["@", "Commercial At", "U+0040"], ["&", "Ampersand", "U+0026"], ["%", "Percent Sign", "U+0025"], ["*", "Asterisk", "U+002A"], ["#", "Number Sign", "U+0023"], ["$", "Dollar Sign", "U+0024"], ["₹", "Indian Rupee Sign", "U+20B9"], ["€", "Euro Sign", "U+20AC"], ["£", "Pound Sign", "U+00A3"], ["•", "Bullet", "U+2022"], ["◌", "Dotted Circle", "U+25CC"]], "যুক্তাক্ষর": [["ক্ষ", "Conjunct", "—"], ["জ্ঞ", "Conjunct", "—"], ["ঞ্চ", "Conjunct", "—"], ["ঞ্জ", "Conjunct", "—"], ["ঙ্ক", "Conjunct", "—"], ["ঙ্গ", "Conjunct", "—"], ["ন্ত", "Conjunct", "—"], ["ন্দ", "Conjunct", "—"], ["ন্ধ", "Conjunct", "—"], ["ন্ট", "Conjunct", "—"], ["ণ্ড", "Conjunct", "—"], ["স্ত", "Conjunct", "—"], ["স্থ", "Conjunct", "—"], ["স্ক", "Conjunct", "—"], ["স্প", "Conjunct", "—"], ["স্ব", "Conjunct", "—"], ["স্ম", "Conjunct", "—"], ["ক্ত", "Conjunct", "—"], ["ক্র", "Conjunct", "—"], ["ত্ত", "Conjunct", "—"], ["ত্র", "Conjunct", "—"], ["দ্ধ", "Conjunct", "—"], ["দ্ব", "Conjunct", "—"], ["দ্ভ", "Conjunct", "—"], ["ব্দ", "Conjunct", "—"], ["ম্ব", "Conjunct", "—"], ["ম্প", "Conjunct", "—"], ["ষ্ট", "Conjunct", "—"], ["ষ্ঠ", "Conjunct", "—"], ["ষ্ণ", "Conjunct", "—"], ["হ্ম", "Conjunct", "—"], ["হ্ন", "Conjunct", "—"], ["হ্ব", "Conjunct", "—"], ["ল্প", "Conjunct", "—"], ["ল্ক", "Conjunct", "—"], ["শ্চ", "Conjunct", "—"], ["শ্ব", "Conjunct", "—"], ["শ্র", "Conjunct", "—"], ["প্র", "Conjunct", "—"], ["গ্র", "Conjunct", "—"], ["ধ্ব", "Conjunct", "—"], ["ট্ট", "Conjunct", "—"], ["ড্ড", "Conjunct", "—"], ["চ্ছ", "Conjunct", "—"], ["জ্জ", "Conjunct", "—"], ["ল্ল", "Conjunct", "—"], ["ন্ন", "Conjunct", "—"], ["ম্ম", "Conjunct", "—"], ["স্ত্র", "Conjunct", "—"], ["ন্ত্র", "Conjunct", "—"], ["ক্ষ্ম", "Conjunct", "—"], ["ন্দ্র", "Conjunct", "—"]]};
+const $=s=>document.querySelector(s),A=s=>[...document.querySelectorAll(s)];
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const PRE={s:'রিউমর স্ক্যানার প্রতিটি দাবি যাচাই করে, তারপর প্রকাশ করে।',
+ p:'নির্বাচন কমিশন জানিয়েছে, আগামী সপ্তাহে তিনটি বিভাগে ভোটার তালিকা হালনাগাদের কাজ শুরু হবে। কর্মকর্তারা বলছেন, ‘প্রতিটি কেন্দ্রে’ পর্যাপ্ত জনবল থাকবে, আর বিভ্রান্তিকর তথ্য ছড়ালে ব্যবস্থা নেওয়া হবে।',
+ h:'ভাইরাল ছবিটি সাম্প্রতিক নয়, ২০১৯ সালের',
+ a:'অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য র ল শ ষ স হ ড় ঢ় য় ৎ ং ঃ ঁ',
+ n:'০১২৩৪৫৬৭৮৯ ৳১,২৫০.৫০ — “উদ্ধৃতি” ‘চিহ্ন’; প্রশ্ন? বিস্ময়! (বন্ধনী) …।',
+ l:'Prokhor — Rumor Scanner 2026: Fact-checks, explained.'};
+// rows
+const rows=$('#rows');
+STY.forEach((s,i)=>{const r=document.createElement('div');r.className='row';r.dataset.it=s.it?'1':'0';r.dataset.key=(s.name+' '+s.w+(s.it?' italic':'')).toLowerCase();
+ r.innerHTML=`<div class="lab"><span>${s.name} ${s.w}${s.it?' Italic':''}</span><button class="sel" data-i="${i}">${s.it?'ইটালিক':''}${s.it?' ':''}বাছাই</button></div><div class="txt" contenteditable="true" spellcheck="false" style="font-weight:${s.w};font-style:${s.it?'italic':'normal'}"></div>`;rows.appendChild(r)});
+const tx=()=>A('.txt');
+function setText(v,src){tx().forEach(e=>{if(e!==src)e.textContent=v});if(src!==$('#t'))$('#t').value=v===PRE[$('#preset').value]?'':v;store.set('prokhor-tt',v)}
+function setPreset(k){const v=PRE[k];document.body.classList.toggle('wrapmode',k==='p'||k==='a');tx().forEach(e=>e.textContent=v);$('#t').value=''}
+$('#t').addEventListener('input',e=>{const v=e.target.value||PRE[$('#preset').value];setText(v,e.target)});
+$('#preset').addEventListener('change',e=>setPreset(e.target.value));
+rows.addEventListener('input',e=>{if(e.target.classList.contains('txt'))setText(e.target.textContent,e.target)});
+const sz=$('#sz');function setSize(v){tx().forEach(e=>e.style.fontSize=v+'px');$('#szo').textContent=v+'px';store.set('prokhor-sz',v)}
+sz.addEventListener('input',e=>setSize(e.target.value));
+setPreset('s');const saved=store.get('prokhor-tt');if(saved){setText(saved);$('#t').value=saved===PRE.s?'':saved}
+const ssz=store.get('prokhor-sz');if(ssz){sz.value=ssz;setSize(ssz)}else setSize(48);
+// filter
+let ff='all';function filt(){const q=$('#q').value.trim().toLowerCase();A('.row').forEach(r=>{const okf=ff==='all'||(ff==='it')===(r.dataset.it==='1');const okq=!q||q.split(/\s+/).every(w=>r.dataset.key.includes(w));r.classList.toggle('hidden',!(okf&&okq))})}
+A('.seg button').forEach(b=>b.onclick=()=>{A('.seg button').forEach(x=>x.classList.toggle('on',x===b));ff=b.dataset.f;filt()});
+$('#q').addEventListener('input',()=>{filt();if($('#q').value)document.getElementById('tester').scrollIntoView()});
+// glyphs
+const gw=$('#gw');STY.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${s.name}${s.it?' Italic':''}`;if(s.name==='Regular'&&!s.it)o.selected=true;gw.appendChild(o)});
+function gstyle(){const s=STY[gw.value];return `font-weight:${s.w};font-style:${s.it?'italic':'normal'}`}
+const chips=$('#chips'),cats=$('#cats');let curCat='সব';
+function show(g){$('#bg').textContent=g[0];$('#bn').textContent=g[1]||'';$('#bu').textContent=g[2]||'';$('#bg').style.cssText=gstyle()}
+function renderG(){cats.innerHTML='';Object.entries(G).forEach(([k,list])=>{if(curCat!=='সব'&&curCat!==k)return;
+ const h=document.createElement('div');h.className='cat';h.textContent=k;cats.appendChild(h);const grid=document.createElement('div');grid.className='grid';
+ list.forEach(g=>{const c=document.createElement('button');c.className='cell';c.textContent=g[0];c.style.cssText=gstyle();c.title=`${g[1]} ${g[2]}`;c.onmouseenter=()=>show(g);c.onfocus=()=>show(g);c.onclick=()=>{A('.cell.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');show(g)};grid.appendChild(c)});cats.appendChild(grid)})}
+['সব',...Object.keys(G)].forEach(k=>{const b=document.createElement('button');b.className='chip'+(k==='সব'?' on':'');b.textContent=k;b.onclick=()=>{curCat=k;A('.chip').forEach(x=>x.classList.toggle('on',x===b));renderG()};chips.appendChild(b)});
+gw.onchange=()=>{renderG();$('#bg').style.cssText=gstyle()};renderG();show(G['ব্যঞ্জনবর্ণ'][0]);
+// tabs follow scroll
+const secs=['tester','glyphs','about'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{let cur='tester';secs.forEach(s=>{if(s.getBoundingClientRect().top<170)cur=s.id});A('.tab').forEach(t=>t.classList.toggle('on',t.dataset.s===cur))},{passive:true});
+// theme
+const dark=store.get('prokhor-theme')==='dark'||(store.get('prokhor-theme')===null&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.classList.toggle('dark',dark);
+$('#theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');store.set('prokhor-theme',d?'dark':'light')};
+// embed drawer
+const picks=$('#picks'),chosen=new Set([2,8]);
+STY.forEach((s,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" data-i="${i}" ${chosen.has(i)?'checked':''}> ${s.name} ${s.w}${s.it?' Italic':''}`;picks.appendChild(l)});
+picks.addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?chosen.add(i):chosen.delete(i);code();syncSel()});
+function code(){const L=[...chosen].sort((a,b)=>a-b).map(i=>STY[i]);
+ $('#c1').textContent=L.slice(0,2).map(s=>`<link rel="preload" href="/fonts/${s.file}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')||'<!-- অন্তত একটি স্টাইল বাছাই করুন -->';
+ $('#c2').textContent=L.map(s=>`@font-face {\n  font-family: "Prokhor";\n  src: url("/fonts/${s.file}.woff2") format("woff2"),\n       url("/fonts/${s.file}.woff") format("woff");\n  font-weight: ${s.w};\n  font-style: ${s.it?'italic':'normal'};\n  font-display: swap;\n}`).join('\n');
+ $('#c3').textContent=`body {\n  font-family: "Prokhor", "Noto Serif Bengali", serif;\n  font-size: 18px;\n  line-height: 1.7;\n}\n`+L.map(s=>`.prokhor-${s.name.toLowerCase()}${s.it?'-italic':''} {\n  font-family: "Prokhor", serif;\n  font-weight: ${s.w};\n  font-style: ${s.it?'italic':'normal'};\n}`).join('\n');
+ A('.code').forEach(c=>{if(!c.querySelector('.copy')){const b=document.createElement('button');b.className='btn out copy';b.style.height='30px';b.style.padding='0 12px';b.textContent='কপি';b.onclick=()=>{const t=c.childNodes[0].textContent;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast()).catch(()=>{});};c.appendChild(b)}})}
+function syncSel(){A('.row .sel').forEach(b=>{const on=chosen.has(+b.dataset.i);b.classList.toggle('on',on);b.textContent=(on?'✓ বাছাই করা':'বাছাই')})}
+function toast(){const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1400)}
+A('.row .sel').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;chosen.has(i)?chosen.delete(i):chosen.add(i);picks.querySelector(`[data-i="${i}"]`).checked=chosen.has(i);code();syncSel()});
+code();syncSel();
+const open=()=>document.body.classList.add('open'),close=()=>document.body.classList.remove('open');
+$('#embedBtn').onclick=open;$('#close').onclick=close;$('#scrim').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
