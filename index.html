@@ -209,7 +209,7 @@ body.open .drawer{transform:none}
     </div>
   </div>
 </section>
-<footer>প্রখর (Prokhor) সংস্করণ ৩.০০১ · © ২০২৬ Rumor Scanner · Noto Serif Bengali-এর ওপর ভিত্তি করে, SIL OFL 1.1</footer>
+<footer>প্রখর (Prokhor) সংস্করণ ৩.০০২ · © ২০২৬ Rumor Scanner · Noto Serif Bengali-এর ওপর ভিত্তি করে, SIL OFL 1.1</footer>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -253,7 +253,7 @@ $('#preset').addEventListener('change',e=>setPreset(e.target.value));
 rows.addEventListener('input',e=>{if(e.target.classList.contains('txt'))setText(e.target.innerText,e.target)});
 const sz=$('#sz');function setSize(v){tx().forEach(e=>e.style.fontSize=v+'px');$('#szo').textContent=v+'px';store.set('prokhor-sz',v)}
 sz.addEventListener('input',e=>setSize(e.target.value));
-setPreset('s');const saved=store.get('prokhor-tt');if(saved){setText(saved);$('#t').value=saved===PRE.s?'':saved};grow()
+setPreset('s');const saved=store.get('prokhor-tt');if(saved){setText(saved);$('#t').value=saved===PRE.s?'':saved;grow()}
 const ssz=store.get('prokhor-sz');if(ssz){sz.value=ssz;setSize(ssz)}else setSize(48);
 // filter
 let ff='all';function filt(){const q=$('#q').value.trim().toLowerCase();A('.row').forEach(r=>{const okf=ff==='all'||(ff==='it')===(r.dataset.it==='1');const okq=!q||q.split(/\s+/).every(w=>r.dataset.key.includes(w));r.classList.toggle('hidden',!(okf&&okq))})}
